@@ -1,0 +1,21 @@
+{
+  "name": "napkin",
+  "interface": {
+    "displayName": "napkin"
+  },
+  "plugins": [
+    {
+      "name": "napkin",
+      "source": {
+        "source": "url",
+        "url": "https://github.com/theYahia/napkin.git",
+        "ref": "main"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}

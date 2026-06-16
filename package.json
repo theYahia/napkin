@@ -1,0 +1,35 @@
+{
+  "name": "@theyahia/napkin",
+  "version": "0.3.0",
+  "description": "The back-of-napkin senior, as an agent skill: distill any plan into boxes, gates, and flywheels — ASCII/Mermaid/SVG. Token-frugal.",
+  "type": "module",
+  "license": "MIT",
+  "homepage": "https://github.com/theYahia/napkin",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/theYahia/napkin.git"
+  },
+  "scripts": {
+    "sync": "node scripts/sync-integrations.mjs",
+    "check": "node scripts/sync-integrations.mjs --check",
+    "render": "node plugin/skills/napkin/scripts/render.mjs"
+  },
+  "keywords": [
+    "claude-code",
+    "agent-skills",
+    "cursor-rules",
+    "roadmap",
+    "diagram",
+    "ascii",
+    "mermaid",
+    "flywheel",
+    "planning",
+    "productivity"
+  ],
+  "files": [
+    "plugin/",
+    "AGENTS.md",
+    "scripts/",
+    "docs/"
+  ]
+}

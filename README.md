@@ -9,6 +9,8 @@ slides it back.
 
 > **If it doesn't fit on a napkin, it's not a plan yet.**
 
+Works in **Claude Code · Cursor · Windsurf · Codex · OpenCode · Cline · Kiro · Copilot · Gemini** — one discipline, every agent.
+
 ---
 
 ## What he does
@@ -97,9 +99,11 @@ git clone https://github.com/theYahia/napkin
 # OpenCode:     cp -r napkin/plugin/skills/napkin ~/.config/opencode/skill/napkin
 ```
 
-**Cursor / Windsurf** load *rules*, not skills — so napkin goes in as a project
-rule rather than a skills folder. A ready-made `napkin.mdc` rule is on the roadmap;
-open an issue if you want it sooner.
+**Every other agent** — the repo ships a ready-made file for each, generated from one
+source so they never drift: **Cursor** (`.cursor/rules/napkin.mdc`), **Windsurf**,
+**Cline**, **Kiro**, **GitHub Copilot**, **Codex**, **OpenCode**, **OpenClaw**,
+**Gemini** (`gemini-extension.json`), and **`AGENTS.md`** for anything else. Copy the
+one for your tool. Full matrix → [docs/agent-portability.md](docs/agent-portability.md).
 
 ## Use
 

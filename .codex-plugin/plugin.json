@@ -1,0 +1,37 @@
+{
+  "name": "napkin",
+  "version": "0.3.0",
+  "description": "The back-of-napkin senior: distill any plan into boxes, gates, and flywheels — ASCII/Mermaid/SVG. Token-frugal.",
+  "author": {
+    "name": "theYahia",
+    "url": "https://github.com/theYahia"
+  },
+  "homepage": "https://github.com/theYahia/napkin",
+  "repository": "https://github.com/theYahia/napkin",
+  "license": "MIT",
+  "keywords": [
+    "roadmap",
+    "planning",
+    "diagram",
+    "flywheel",
+    "productivity"
+  ],
+  "skills": "./plugin/skills/",
+  "interface": {
+    "displayName": "napkin",
+    "shortDescription": "Back-of-napkin senior: plans into boxes, gates, flywheels",
+    "longDescription": "Distill any plan into a phase-ladder with explicit gates and flywheels, rendered as ASCII, Mermaid, or SVG. Token-frugal: the model emits a spec, a script draws it.",
+    "developerName": "theYahia",
+    "category": "Productivity",
+    "capabilities": [
+      "Instructions"
+    ],
+    "websiteURL": "https://github.com/theYahia/napkin",
+    "defaultPrompt": [
+      "napkin this plan.",
+      "What are the phases and gates here?",
+      "Where is this plan building ahead of proof?"
+    ],
+    "brandColor": "#111111"
+  }
+}

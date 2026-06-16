@@ -1,0 +1,6 @@
+{
+  "name": "napkin",
+  "version": "0.3.0",
+  "description": "The back-of-napkin senior: distill any plan into boxes, gates, and flywheels. Token-frugal.",
+  "contextFileName": "AGENTS.md"
+}
