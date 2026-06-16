@@ -13,20 +13,30 @@ slides it back.
 
 ## What he does
 
-```
-                          you                                     napkin
-  ┌─────────────────────────────────────┐     PHASE 1 ─ Free tier ───────────── [CORE]
-  │ "First a free tier for signups. Then │       signup ──► activation ──► WAU
-  │  team features and we charge. Then    │             │
-  │  enterprise, SSO, a sales team, and—" │  ──►        ▼  GATE: ⚠️ ungated —
-  │                                       │             │     you haven't earned this yet
-  └─────────────────────────────────────┘     PHASE 2 ─ Team + paid ─────────── [GATED]
-        forty tabs of "and then"                 ...     ▼ GATE: ARR > $10k/mo
-                                               PHASE 3 ─ Enterprise ─────── [speculative]
+You paste a sprawling plan:
+
+> *"First a free tier for signups. Then team features and we charge. Then enterprise —
+> SSO, audit logs, a sales team — and—"*
+
+He hands it back as a napkin:
+
+```text
+PHASE 1 ─ Free tier ──────────────────────────── [CORE · valuable alone]
+  signup ──► activation ──► weekly active use
+        │
+        ▼  GATE: ⚠️ ungated — building ahead of proof
+        │
+PHASE 2 ─ Team + paid ────────────────────────────────────────── [GATED]
+  team workspaces ──► billing ──► first paying accounts
+        │
+        ▼  GATE: ARR > $10k/mo
+        │
+PHASE 3 ─ Enterprise ───────────────────────────── [GATED · speculative]
+  SSO + audit logs + sales-assisted
 ```
 
-He drew the line where your plan has no proof. He won't move it. That line is the
-whole point.
+He drew the line where your plan has no proof — `⚠️ ungated`. He won't move it.
+That line is the whole point.
 
 ## The metrics (he hates slide decks, here are the numbers)
 
@@ -69,7 +79,7 @@ The diagram is the byproduct. The clarity is the point.
 
 ## Install
 
-**As a Claude Code plugin:**
+**Claude Code** (plugin):
 ```
 /plugin marketplace add theYahia/napkin
 /plugin install napkin@theYahia
@@ -77,11 +87,19 @@ The diagram is the byproduct. The clarity is the point.
 Restart Claude Code. He wakes up when you say "napkin this", "sketch this plan",
 "what are the phases", "gate this", or "flywheel".
 
-**Standalone** (Claude Code / Codex / OpenCode — anything that reads a skills dir):
+**Any agent that reads a skills directory** — the skill is just a folder
+(`SKILL.md` + `reference/` + a pure-node `render.mjs`), so it drops into any tool
+that supports the Agent Skills format:
 ```
 git clone https://github.com/theYahia/napkin
-ln -s "$PWD/napkin/plugin/skills/napkin" ~/.claude/skills/napkin
+# Claude Code:  ln -s "$PWD/napkin/plugin/skills/napkin" ~/.claude/skills/napkin
+# Codex CLI:    cp -r napkin/plugin/skills/napkin ~/.codex/skills/napkin
+# OpenCode:     cp -r napkin/plugin/skills/napkin ~/.config/opencode/skill/napkin
 ```
+
+**Cursor / Windsurf** load *rules*, not skills — so napkin goes in as a project
+rule rather than a skills folder. A ready-made `napkin.mdc` rule is on the roadmap;
+open an issue if you want it sooner.
 
 ## Use
 
