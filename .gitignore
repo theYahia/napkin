@@ -1,0 +1,17 @@
+# dependencies (none required — render.mjs is pure node)
+node_modules/
+
+# secrets / local config
+.env
+.env.local
+*.key
+
+# OS / editor
+.DS_Store
+Thumbs.db
+*.swp
+
+# generated output
+*.svg
+!examples/**/*.svg
+*.log

@@ -1,0 +1,23 @@
+{
+  "name": "napkin",
+  "version": "0.3.0",
+  "description": "The back-of-napkin senior: distill any plan into four boxes and three arrows — phases, gates, and flywheels — rendered as ASCII, Mermaid, or SVG. Token-frugal by design.",
+  "author": {
+    "name": "theYahia"
+  },
+  "homepage": "https://github.com/theYahia/napkin",
+  "repository": "https://github.com/theYahia/napkin",
+  "license": "MIT",
+  "keywords": [
+    "claude-code",
+    "skill",
+    "diagram",
+    "roadmap",
+    "flowchart",
+    "ascii",
+    "mermaid",
+    "flywheel",
+    "phase-gate",
+    "planning"
+  ]
+}

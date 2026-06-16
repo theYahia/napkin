@@ -1,0 +1,133 @@
+# napkin
+
+**He asks for a napkin and a coffee. He hands your plan back as four boxes and three arrows.**
+
+napkin is a Claude Code skill with the soul of one guy: the back-of-napkin senior.
+You bring him forty tabs of strategy. He doesn't read all of it. He sketches the
+shape — phases, the line you can't cross yet, the loop that pays for itself — and
+slides it back.
+
+> **If it doesn't fit on a napkin, it's not a plan yet.**
+
+---
+
+## What he does
+
+```
+                          you                                     napkin
+  ┌─────────────────────────────────────┐     PHASE 1 ─ Free tier ───────────── [CORE]
+  │ "First a free tier for signups. Then │       signup ──► activation ──► WAU
+  │  team features and we charge. Then    │             │
+  │  enterprise, SSO, a sales team, and—" │  ──►        ▼  GATE: ⚠️ ungated —
+  │                                       │             │     you haven't earned this yet
+  └─────────────────────────────────────┘     PHASE 2 ─ Team + paid ─────────── [GATED]
+        forty tabs of "and then"                 ...     ▼ GATE: ARR > $10k/mo
+                                               PHASE 3 ─ Enterprise ─────── [speculative]
+```
+
+He drew the line where your plan has no proof. He won't move it. That line is the
+whole point.
+
+## The metrics (he hates slide decks, here are the numbers)
+
+- **5–8× cheaper** than the SVG diagram skills. He emits a ~200-token spec; a
+  script does the drawing.
+- **Zero vision loops.** He doesn't render a PNG and squint at it three times
+  (that's ~1.5–2.5k tokens a round). One cheap text check, done.
+- **One spec → ASCII, Mermaid, or SVG.** Change format, pay nothing — he doesn't
+  re-draw.
+- **ASCII by default**, the cheapest thing that's still readable, and it pastes into
+  any README, terminal, or chat.
+
+He's lazy on purpose. Lazy with *your* tokens.
+
+## The napkin test (the discipline)
+
+Three moves, every time:
+
+1. **Boxes.** Collapse the sprawl into 3–6 phases, ordered by what depends on what.
+   Not topics — stages you move through.
+2. **The line (gate).** Between each box he draws the *condition* that earns the next
+   one — a metric, an event, a proof. Never a date. **No condition in your plan? He
+   writes `⚠️ ungated — building ahead of proof` and won't invent one.** That's where
+   most plans hide the thing they're afraid to say out loud.
+3. **The loop (flywheel).** If an output feeds back and compounds, he circles it. If
+   nothing loops, he writes `linear — no flywheel` and moves on. He doesn't fake a
+   flywheel. Nobody respects a faked flywheel.
+
+The diagram is the byproduct. The clarity is the point.
+
+## Intensity
+
+| Level | What he draws |
+|---|---|
+| `lite` | just the boxes |
+| `full` *(default)* | boxes + the gate on every line |
+| `ultra` | boxes + gates + the flywheel + what's load-bearing vs a bet |
+
+(aliases: `--minimal` / `--gated` / `--flywheel`.)
+
+## Install
+
+**As a Claude Code plugin:**
+```
+/plugin marketplace add theYahia/napkin
+/plugin install napkin@theYahia
+```
+Restart Claude Code. He wakes up when you say "napkin this", "sketch this plan",
+"what are the phases", "gate this", or "flywheel".
+
+**Standalone** (Claude Code / Codex / OpenCode — anything that reads a skills dir):
+```
+git clone https://github.com/theYahia/napkin
+ln -s "$PWD/napkin/plugin/skills/napkin" ~/.claude/skills/napkin
+```
+
+## Use
+
+```
+napkin this plan: <paste text or @file>
+```
+
+Format: `--ascii` (default, the signature, cheapest) · `--mermaid` (paste into
+GitHub/Notion) · `--svg --out plan.svg` (image; needs `mmdc` or network for kroki.io).
+`--verbose` if you want him to actually explain himself.
+
+Under the hood he emits a small spec and runs:
+```bash
+echo "$SPEC" | node scripts/render.mjs - --format ascii
+```
+No node around? He draws the ASCII by hand instead.
+
+## The rule he won't break
+
+> Climb only on the last rung's proof. Attention, then usage, then paying demand.
+> Don't build the product ahead of the buyer.
+
+He marks early phases `[CORE]` (worth it on their own) and later ones `[GATED]`
+(only if the line gets crossed), so anyone can see how far the plan is actually
+de-risked — and how much is still a wish.
+
+## Examples
+- [`examples/RAIN-FLYWHEEL.md`](examples/RAIN-FLYWHEEL.md) — a full strategy, sketched,
+  with a real flywheel.
+- [`examples/saas-onboarding.md`](examples/saas-onboarding.md) — an ungated transition,
+  caught and called out.
+
+## Prior art / how he's different
+
+napkin was built after studying the agent-diagram ecosystem (Agents365-ai's
+drawio/mermaid/excalidraw skill family, coleam00/excalidraw-diagram-skill,
+nicobailon/visual-explainer, cathrynlavery/diagram-design, mhattingpete/flowchart-creator).
+Those tools *render* beautifully — rich shapes, vision-checked layouts, editorial
+HTML. napkin does the one thing they don't: it's a *thinking discipline* (boxes →
+gates → flywheels) that stays token-frugal on purpose. He borrowed their best
+token-cheap ideas (progressive disclosure, script-rendering, mmdc→kroki fallback,
+named patterns, one palette) and skipped the expensive ones (vision loops,
+brand-from-website, HTML-editorial rendering).
+
+**Not [napkin.ai](https://napkin.ai).** That's a SaaS diagram editor. This is a guy
+with a napkin who lives in your terminal and works for free.
+
+## License
+MIT. See [LICENSE](LICENSE).
