@@ -153,3 +153,7 @@ with a napkin who lives in your terminal and works for free.
 
 ## License
 MIT. See [LICENSE](LICENSE).
+
+---
+
+Telegram: [@vhodvai](https://t.me/vhodvai)
